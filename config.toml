@@ -1,0 +1,95 @@
+###################### OpenHands Configuration for Ollama ######################
+#
+# Configured for local Ollama with deepseek-r1:1.5b model
+#
+##############################################################################
+
+#################################### Core ####################################
+[core]
+# Base path for the workspace
+#workspace_base = "./workspace"
+
+# Debugging enabled (useful for troubleshooting)
+debug = true
+
+# Maximum number of iterations
+max_iterations = 100
+
+# Runtime environment
+runtime = "docker"
+
+# Name of the default agent
+default_agent = "CodeActAgent"
+
+#################################### LLM #####################################
+# Configuration for Ollama with deepseek-r1:1.5b
+##############################################################################
+[llm]
+# Model name - must be prefixed with "ollama/" for Ollama models
+model = "ollama/deepseek-r1:1.5b"
+
+# API key - not required for local Ollama, but needs to be set to something
+api_key = "ollama"
+
+# Base URL for Ollama API - default is localhost:11434
+base_url = "http://localhost:11434"
+
+# Ollama base URL (alternative way to specify)
+ollama_base_url = "http://localhost:11434"
+
+# Temperature for the API (0.0 = deterministic, higher = more creative)
+temperature = 0.0
+
+# Number of retries to attempt when an operation fails
+num_retries = 3
+
+# Retry settings (can be lower for local models)
+retry_min_wait = 3
+retry_max_wait = 30
+
+# Drop unsupported params without causing errors
+drop_params = true
+
+# Maximum number of output tokens (adjust based on model capabilities)
+# deepseek-r1:1.5b has limited context, keep this reasonable
+max_output_tokens = 4096
+
+# Maximum number of characters in an observation's content
+# Smaller models may need smaller values to avoid context overflow
+max_message_chars = 8000
+
+# Disable caching since local models don't typically support it
+caching_prompt = false
+
+# Disable vision for this text-only model
+disable_vision = true
+
+#################################### Agent ###################################
+[agent]
+# Enable browsing capabilities
+enable_browsing = true
+
+# Disable LLM draft editor (can be resource intensive for small models)
+enable_llm_editor = false
+
+# Enable standard editor tool
+enable_editor = true
+
+# Enable IPython/Jupyter tool
+enable_jupyter = true
+
+# Enable command tool
+enable_cmd = true
+
+#################################### Sandbox #################################
+[sandbox]
+# Use Docker for sandbox
+use_host_network = false
+
+# Timeout for sandbox operations (in seconds)
+timeout = 120
+
+#################################### Condenser #################################
+# Use noop condenser to avoid additional LLM calls for summarization
+[condenser]
+type = "noop"

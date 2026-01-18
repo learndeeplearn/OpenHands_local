@@ -108,10 +108,13 @@
 #aws_secret_access_key = ""
 
 # API key to use (For Headless / CLI only -  In Web this is overridden by Session Init)
-api_key = ""
+# For Ollama, set to "ollama" or any non-empty string
+api_key = "ollama"
 
 # API base URL (For Headless / CLI only -  In Web this is overridden by Session Init)
-#base_url = ""
+# For Ollama running locally: http://localhost:11434
+# For Ollama when OpenHands runs in Docker: http://host.docker.internal:11434
+base_url = "http://localhost:11434"
 
 # API version
 #api_version = ""
@@ -129,28 +132,31 @@ api_key = ""
 #custom_llm_provider = ""
 
 # Maximum number of characters in an observation's content
-#max_message_chars = 10000
+# For smaller models like deepseek-r1:1.5b, use lower values (e.g., 8000)
+max_message_chars = 8000
 
 # Maximum number of input tokens
 #max_input_tokens = 0
 
 # Maximum number of output tokens
-#max_output_tokens = 0
+# For smaller models, keep this reasonable (e.g., 4096)
+max_output_tokens = 4096
 
 # Model to use. (For Headless / CLI only -  In Web this is overridden by Session Init)
-model = "gpt-4o"
+# For Ollama models, prefix with "ollama/" e.g., "ollama/deepseek-r1:1.5b"
+model = "ollama/deepseek-r1:1.5b"
 
 # Number of retries to attempt when an operation fails with the LLM.
-# Increase this value to allow more attempts before giving up
-#num_retries = 8
+# For local models, fewer retries with shorter waits are usually sufficient
+num_retries = 3
 
 # Maximum wait time (in seconds) between retry attempts
 # This caps the exponential backoff to prevent excessively long
-#retry_max_wait = 120
+retry_max_wait = 30
 
 # Minimum wait time (in seconds) between retry attempts
 # This sets the initial delay before the first retry
-#retry_min_wait = 15
+retry_min_wait = 3
 
 # Multiplier for exponential backoff calculation
 # The wait time increases by this factor after each failed attempt
@@ -158,20 +164,23 @@ model = "gpt-4o"
 #retry_multiplier = 2.0
 
 # Drop any unmapped (unsupported) params without causing an exception
-#drop_params = false
+drop_params = true
 
 # Modify params for litellm to do transformations like adding a default message, when a message is empty.
 # Note: this setting is global, unlike drop_params, it cannot be overridden in each call to litellm.
 #modify_params = true
 
 # Using the prompt caching feature if provided by the LLM and supported
-#caching_prompt = true
+# Disable for local Ollama models as they don't support caching
+caching_prompt = false
 
 # Base URL for the OLLAMA API
-#ollama_base_url = ""
+# Default: http://localhost:11434
+# Use http://host.docker.internal:11434 if OpenHands runs in Docker
+ollama_base_url = "http://localhost:11434"
 
 # Temperature for the API
-#temperature = 0.0
+temperature = 0.0
 
 # Timeout for the API
 #timeout = 0
@@ -180,7 +189,8 @@ model = "gpt-4o"
 #top_p = 1.0
 
 # If model is vision capable, this option allows to disable image processing (useful for cost reduction).
-#disable_vision = true
+# Disable for text-only models like deepseek-r1:1.5b
+disable_vision = true
 
 # Custom tokenizer to use for token counting
 # https://docs.litellm.ai/docs/completion/token_usage
@@ -215,9 +225,11 @@ model = "gpt-4o"
 # The number of times llm_editor tries to fix an error when editing.
 correct_num = 5
 
-[llm.gpt4o-mini]
-api_key = ""
-model = "gpt-4o"
+# Example: Alternative cloud model configuration (uncomment to use)
+#[llm.gpt4o-mini]
+#api_key = "your-openai-api-key"
+#model = "gpt-4o"
+#base_url = ""
 
 # Example routing LLM configuration for multimodal model routing
 # Uncomment and configure to enable model routing with a secondary model
